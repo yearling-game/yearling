@@ -194,7 +194,7 @@
   const WORDS = [
     [/contender|challenger|rookie/, 'trophy'], [/archaeolog/, 'shovel'], [/minister|abbot|bishop/, 'church'], [/pool/, 'swim'], [/opportunit/, 'sparkle'], [/first day/, 'calendar'], [/decision/, 'puzzle'], [/result/, 'paper'],
     [/psychiatr|psycholog|counsel/, 'brain'], [/physician/, 'stetho'], [/principal/, 'cap'], [/hitmaker/, 'note'], [/confess/, 'church'], [/chance|\?/, 'dice'], [/purser/, 'anchor'], [/vase|broken/, 'broken'], [/see me/, 'paper'],
-    [/sergeant|captain|corporal|lieutenant|colonel|general\b|private\b|hero|ironside/, 'shield'], [/reporter|editor|columnist/, 'news'], [/ringmaster/, 'clown'], [/keeper|bone/, 'paw'], [/architect/, 'building'], [/embalm|mortic/, 'tomb'], [/sweepstake|halloween|ghost/, 'ghost'], [/healer/, 'medic'], [/famous|blue check|verified|star/, 'star'], [/worth|million|jackpot|rich/, 'coin'], [/century|gray|grey|old|elder/, 'hourglass'], [/hope|spring/, 'flower'], [/doll|toy/, 'baby'], [/whisper|rumor/, 'chat'], [/spots|ache|stomach|sick|ill\b|rash/, 'bandage'], [/wet floor|mop/, 'broom'], [/consul|ambassador|diplomat/, 'flag'], [/supervisor|lead\b|foreman|associate|staffer|chief|dean|specialist|director|manager|head\b/, 'briefcase'], [/luxury|gala|society/, 'gem'],
+    [/sergeant|captain|corporal|lieutenant|colonel|general\b|private\b|hero|ironside/, 'shield'], [/reporter|editor|columnist/, 'news'], [/ringmaster/, 'clown'], [/keeper|bone/, 'paw'], [/architect/, 'building'], [/embalm|mortic/, 'tomb'], [/sweepstake|raffle|prize/, 'gift'], [/halloween|ghost/, 'ghost'], [/server|waiter|waitress/, 'fork'], [/receptionist|call center|operator/, 'phone'], [/motorbike|motorcycle|scooter/, 'bike'], [/delivery/, 'truck'], [/healer/, 'medic'], [/famous|blue check|verified|star/, 'star'], [/worth|million|jackpot|rich/, 'coin'], [/century|gray|grey|old|elder/, 'hourglass'], [/hope|spring/, 'flower'], [/doll|toy/, 'baby'], [/whisper|rumor/, 'chat'], [/spots|ache|stomach|sick|ill\b|rash/, 'bandage'], [/wet floor|mop/, 'broom'], [/consul|ambassador|diplomat/, 'flag'], [/supervisor|lead\b|foreman|associate|staffer|chief|dean|specialist|director|manager|head\b/, 'briefcase'], [/luxury|gala|society/, 'gem'],
     [/kill|murder|hitman|hit\b/, 'knife'], [/prison|jail|inmate|parole|escape|warden/, 'bars'], [/arrest|crime|steal|rob\b|robbery|burglar|theft|shoplift|heist|fraud|embezzl|extort|pickpocket|vandal|arson/, 'mask'],
     [/mansion|cabin|bungalow|trailer|penthouse|farmhouse|townhouse|condo|asset|property|estate/, 'house'], [/extra\b|actor|actress|movie star/, 'clapper'], [/jewel|necklace|tiara|diamond|pearl|ring\b/, 'gem'], [/watch\b|clock/, 'watch'], [/piano/, 'piano'], [/violin/, 'violin'], [/guitar|ukulele/, 'guitar'], [/drum|saxophone|trumpet/, 'music2'], [/jet\b|helicopter/, 'plane'], [/submarine|kayak|speedboat|sailboat|yacht/, 'boat'], [/hatchback|sedan|suv\b|pickup|supercar|sports car|motorbike|electric car|classic car/, 'car'],
     [/doctor|surgeon|nurse|medic|paramedic|clinic|hospital|health|treat|therap|cure/, 'stetho'], [/dent/, 'tooth'], [/pharm|pill|drug|rehab|medicine/, 'pill'], [/vet\b|veterin|animal|pet|zoo|dog|cat\b/, 'paw'],
@@ -226,16 +226,25 @@
   // Mods and data can name an emblem; looked up by the thing's name.
   E.byName = {};
   E.register = (name, spec) => { if (name && spec && typeof spec === 'object') E.byName[String(name).toLowerCase()] = spec; };
+  const memo = new Map(), used = new Map();
+  // Two different things never share an emblem: on a clash, the frame is varied until it is free.
   E.pick = (label, hint, spec) => {
+    const mk = String(label) + '|' + (hint || '') + '|' + (spec ? JSON.stringify(spec) : ''); if (memo.has(mk)) return memo.get(mk);
+    let res, salt = 0;
+    do { res = E.pick1(label, hint, spec, salt++); } while (used.has(res.sig) && used.get(res.sig) !== String(label) && salt < 40);
+    used.set(res.sig, String(label)); memo.set(mk, res); return res;
+  };
+  E.pick1 = (label, hint, spec, salt) => {
     const key = String(label || '').toLowerCase(); spec = spec || E.byName[key] || null;
     let glyph = spec && E.G[spec.glyph] ? spec.glyph : null;
     if (!glyph && hint) glyph = E.hint[String(hint).replace(/\uFE0F/g, '')] || null;
     if (!glyph) for (const [re, g] of WORDS) if (re.test(key)) { glyph = g; break; }
-    const h = hash(key || String(hint || ''));
+    const h = hash((String(label || '') || String(hint || '')) + (salt ? '#' + salt : ''));
     const color = spec && /^#[0-9a-f]{3,6}$/i.test(spec.color || '') ? spec.color : 'hsl(' + HUES[h % HUES.length] + ',' + (52 + (h >>> 4) % 18) + '%,' + (40 + (h >>> 9) % 10) + '%)';
     const shape = spec && SHAPES[spec.shape] ? spec.shape : SHAPE_NAMES[(h >>> 13) % SHAPE_NAMES.length];
     const ring = (h >>> 17) % 3;
-    return { glyph, color, shape, ring, letter: glyph ? '' : (String(label || '?').replace(/[^A-Za-z0-9]/g, '')[0] || '?').toUpperCase() };
+    const letter = glyph ? '' : (String(label || '?').replace(/[^A-Za-z0-9]/g, '')[0] || '?').toUpperCase();
+    return { glyph, color, shape, ring, letter, sig: [glyph || letter, color, shape, ring].join('|') };
   };
   E.svg = (label, hint, spec, size = 36) => {
     const e = E.pick(label, hint, spec);
