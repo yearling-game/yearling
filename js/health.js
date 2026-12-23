@@ -17,7 +17,7 @@
     for (const x of (p.ill || []).slice()) {
       const d = Y.data.diseases[x.id]; if (!d) { p.ill = p.ill.filter(y => y !== x); continue; }
       p.stats.health = Y.clamp(p.stats.health - Y.int(d.hurt[0], d.hurt[1])); p.stats.happy = Y.clamp(p.stats.happy - Y.int(0, 4));
-      if (d.passes && Y.R() < d.passes) { p.ill = p.ill.filter(y => y !== x); L.log(G, 'My ' + d.name.toLowerCase() + ' went away on its own.'); }
+      if (d.passes && Y.R() < d.passes) { p.ill = p.ill.filter(y => y !== x); L.log(G, (/^(the|a|an) /i.test(d.name) ? d.name.replace(/^(the|a|an) /i, 'The ') : 'My ' + d.name.toLowerCase()) + ' went away on its own.'); }
     }
   });
 
