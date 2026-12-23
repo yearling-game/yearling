@@ -2,7 +2,7 @@
 
 What Yearling has, what is half-built and what is still missing. 🟩 done · 🟨 partly done · 🟥 missing · ⬛ left out on purpose.
 
-**Totals (23 Dec 2026):** 🟩 86 done · 🟨 10 partly done · 🟥 15 missing · ⬛ 3 left out.
+**Totals (23 Dec 2026):** 🟩 87 done · 🟨 10 partly done · 🟥 15 missing · ⬛ 3 left out.
 
 ## Core
 
@@ -19,6 +19,7 @@ What Yearling has, what is half-built and what is still missing. 🟩 done · �
 | 🟩 | Custom life: name, sex, country, city, family money, a starting talent | Smarts, looks and royal birth with god mode |
 | 🟩 | Auto-save, three save slots, old saves load after updates | Plus copy-and-paste save transfer |
 | 🟩 | Life journal, graveyard of past lives | |
+| 🟩 | Emblems | Every job, career, rank, activity, career action, asset, item, event, ribbon and achievement has its own badge, drawn in the game's own style; mods can pick theirs |
 | 🟩 | Three looks in settings: Original, Journal (reads like a book about your life) and Dark | |
 | 🟨 | Aging half a year at a time | A setting: every other tap of Age is a half year with its own events. The yearly systems still run once a year |
 | 🟨 | Countries | 24 countries with their own laws, pay, tax and names; more wanted |

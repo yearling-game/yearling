@@ -170,3 +170,18 @@ Y.mod({
 ```
 
 If a hook throws, it is switched off and the error appears in the Mods screen. Useful calls: `Y.G` (the world), `Y.life.me(G)` (you), `Y.life.make(G, {...})`, `Y.life.setRel(G, a, b, 'friend')`, `Y.life.log(G, 'text')`, `Y.events.run(G, 'event_id')`, `Y.R()` (the game's seeded random number).
+
+
+## Emblems
+
+Every job, career, activity, asset, item and event gets its own emblem automatically: a badge whose shape and colour come from its name, with a glyph picked from its `icon` and the words in its name. To choose your own, add an `emblem` field:
+
+```json
+"beekeeper": { "name": "Beekeeper", "pay": 31000, "emblem": { "glyph": "bee", "color": "#c98a1a", "shape": "hex" } }
+```
+
+- `glyph`: one of the built-in glyphs (see `Y.emblems.G` in js/emblems.js, for example `bee`, `wrench`, `heart`, `car`, `crown`).
+- `color`: a hex colour such as `#3d6ad6`.
+- `shape`: `circle`, `square`, `shield`, `hex`, `diamond` or `badge`.
+
+Any part you leave out is filled in for you. A code mod can add a new glyph with `Y.emblems.addGlyph('name', 'M4 4h16v16H4z')`, using SVG path data on a 24 by 24 grid.

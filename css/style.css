@@ -161,3 +161,14 @@ body.journal .ribbon { background: #8e2a2a; color: #f8f0de; }
 body.dark { --plum: #120e1a; --plum2: #1f1830; }
 body.dark .age { border-color: #2b2240; }
 body.dark .choice { background: #3c2a62; } body.dark .btn.alt { background: #3c2a62; }
+
+/* emblems */
+.emb { display: block; flex: none; }
+.row .ic { display: flex; align-items: center; justify-content: center; }
+.card .ttl i .emb { margin: 0 auto 2px; }
+.tab i .emb { margin: 0 auto 1px; }
+.grid div i .emb { margin: 0 auto 2px; }
+.row.off .emb, .grid .no .emb { filter: grayscale(1); }
+body.journal .emb { filter: sepia(.5) saturate(.85) brightness(.95); }
+body.journal .row.off .emb, body.journal .grid .no .emb { filter: grayscale(1) sepia(.3); }
+body.dark .emb { filter: brightness(.92); }

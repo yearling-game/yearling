@@ -39,11 +39,11 @@
     h += '<div class="strip">' + chips.join('') + '</div>';
     h += '<div class="log" id="log">' + U.journal(G) + '</div>';
     const occ = p.school ? ['🎒', 'School'] : p.job || p.career ? ['💼', 'Job'] : p.prison ? ['⛓️', 'Prison'] : ['💼', 'Work'];
-    h += '<div class="tabs"><button class="tab" data-a="' + U.act(() => Y.screens.occupation()) + '"><i>' + occ[0] + '</i>' + occ[1] + '</button>' +
-      '<button class="tab" data-a="' + U.act(() => Y.screens.assets()) + '"><i>🏠</i>Assets</button>' +
+    h += '<div class="tabs"><button class="tab" data-a="' + U.act(() => Y.screens.occupation()) + '"><i>' + Y.emblems.svg(occ[1], occ[0], null, 26) + '</i>' + occ[1] + '</button>' +
+      '<button class="tab" data-a="' + U.act(() => Y.screens.assets()) + '"><i>' + Y.emblems.svg('Assets', '🏠', null, 26) + '</i>Assets</button>' +
       (G.dead ? '<button class="age dead" id="agebtn" data-a="' + U.act(() => Y.screens.death()) + '"><b>✝</b><span>NEXT</span></button>' : '<button class="age" id="agebtn" data-a="' + U.act(U.ageUp) + '" aria-label="Age one year"><b>+1</b><span>AGE</span></button>') +
-      '<button class="tab" data-a="' + U.act(() => Y.screens.relationships()) + '"><i>❤️</i>People</button>' +
-      '<button class="tab" data-a="' + U.act(() => Y.screens.activities()) + '"><i>🎯</i>Activities</button></div>';
+      '<button class="tab" data-a="' + U.act(() => Y.screens.relationships()) + '"><i>' + Y.emblems.svg('People', '❤️', null, 26) + '</i>People</button>' +
+      '<button class="tab" data-a="' + U.act(() => Y.screens.activities()) + '"><i>' + Y.emblems.svg('Activities', '🎯', null, 26) + '</i>Activities</button></div>';
     h += '<div class="stats">' + [['happy', '😊 Happiness'], ['health', '❤️ Health'], ['smarts', '🧠 Smarts'], ['looks', '✨ Looks']].map(([k, n]) => '<button class="stat" data-a="' + U.act(() => Y.screens.stat(k)) + '"><span>' + n + '</span>' + U.bar(p.stats[k]) + '</button>').join('') + '</div>';
     // keep pages and popups that are open
     const keep = [...app.querySelectorAll('.page, .dim, .toast')];
@@ -89,7 +89,7 @@
     if (!opts.length) { G.queue.shift(); return U.nextPopup(); }
     let h = '<div class="card">' + (ev.tag || ev.romance ? '<div class="tag">' + esc(ev.tag || 'love') + '</div>' : '');
     if (w) h += '<div class="person">' + U.face(w, true) + '<span>' + esc(U.pname(G, w)) + ', ' + esc(L.relWord(G, p, w)) + ', age ' + L.age(w) + '</span></div>';
-    h += '<div class="ttl"><i>' + (ev.icon || '❔') + '</i>' + esc(Y.events.fill(G, ev.title || 'Decision', ctx)) + '</div><div class="txt">' + U.line(G, Y.events.fill(G, ev.text, ctx)) + '</div>';
+    h += '<div class="ttl"><i>' + Y.emblems.svg(Y.events.fill(G, ev.title || 'Decision', ctx), ev.icon, ev.emblem, 54) + '</i>' + esc(Y.events.fill(G, ev.title || 'Decision', ctx)) + '</div><div class="txt">' + U.line(G, Y.events.fill(G, ev.text, ctx)) + '</div>';
     for (const o of opts) h += '<button class="choice" data-a="' + U.act(() => U.pick(o.i)) + '">' + esc(Y.events.fill(G, o.c.t, ctx)) + '</button>';
     h += '<button class="fate" data-a="' + U.act(() => U.pick(Y.pick(opts).i)) + '">🎲 Let fate decide</button></div>';
     U.popup(h);
@@ -102,7 +102,7 @@
   };
   U.result = (title, text, changes, then, icon) => {
     const ch = (changes || []).map(([k, d]) => '<span class="' + (d > 0 ? 'up' : 'dn') + '">' + ({ happy: '😊', health: '❤️', smarts: '🧠', looks: '✨', money: '💵' }[k] || '') + ' ' + (d > 0 ? '+' : '') + (k === 'money' ? Y.money(d) : d) + '</span>').join('');
-    const d = U.popup('<div class="card"><div class="ttl"><i>' + (icon || '📣') + '</i>' + esc(title || 'Result') + '</div><div class="txt">' + U.line(Y.G, text || '') + '</div>' + (ch ? '<div class="chg">' + ch + '</div>' : '') + '<button class="choice" data-a="' + U.act(() => { d.remove(); then && then(); }) + '">OK</button></div>', () => then && then());
+    const d = U.popup('<div class="card"><div class="ttl"><i>' + Y.emblems.svg(title || 'Result', icon, null, 54) + '</i>' + esc(title || 'Result') + '</div><div class="txt">' + U.line(Y.G, text || '') + '</div>' + (ch ? '<div class="chg">' + ch + '</div>' : '') + '<button class="choice" data-a="' + U.act(() => { d.remove(); then && then(); }) + '">OK</button></div>', () => then && then());
   };
   /* Runs an action that returns a line of text, then shows it and refreshes everything. */
   U.run = (title, fn, icon) => {
@@ -138,7 +138,7 @@
     if (r.btn) return '<button class="btn' + (r.alt ? ' alt' : '') + (r.ghost ? ' ghost' : '') + '" data-a="' + U.act(r.go) + '">' + esc(r.btn) + '</button>';
     if (r.field) return '<div class="field"><label for="' + r.field + '">' + esc(r.label) + (r.show ? ' <b id="' + r.field + '-v">' + esc(r.value) + '</b>' : '') + '</label>' + (r.options ? '<select id="' + r.field + '">' + r.options.map(([v, t]) => '<option value="' + esc(v) + '"' + (String(v) === String(r.value) ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select>' : r.area ? '<textarea id="' + r.field + '" rows="6">' + esc(r.value || '') + '</textarea>' : '<input id="' + r.field + '" type="' + (r.type || 'text') + '"' + (r.min !== undefined ? ' min="' + r.min + '" max="' + r.max + '"' : '') + ' value="' + esc(r.value == null ? '' : r.value) + '"' + (r.show ? ' data-show="' + r.field + '-v"' : '') + '>') + '</div>';
     const go = r.off ? '' : r.go ? U.act(r.go) : r.run ? U.act(() => U.run(r.t, r.run, r.icon)) : '';
-    return '<button class="row' + (r.off ? ' off' : '') + (r.danger ? ' danger' : '') + '"' + (go ? ' data-a="' + go + '"' : '') + '>' + (r.face ? r.face : '<span class="ic">' + (r.icon || '•') + '</span>') + '<span class="tx"><b>' + esc(r.t) + '</b>' + (r.sub ? '<small>' + esc(r.sub) + '</small>' : '') + (r.meter !== undefined ? U.mini(r.meter) : '') + '</span><span class="go">' + (r.off ? '' : r.go ? '›' : r.run ? '•••' : '') + '</span></button>';
+    return '<button class="row' + (r.off ? ' off' : '') + (r.danger ? ' danger' : '') + '"' + (go ? ' data-a="' + go + '"' : '') + '>' + (r.face ? r.face : '<span class="ic">' + Y.emblems.svg(r.t, r.icon, r.em) + '</span>') + '<span class="tx"><b>' + esc(r.t) + '</b>' + (r.sub ? '<small>' + esc(r.sub) + '</small>' : '') + (r.meter !== undefined ? U.mini(r.meter) : '') + '</span><span class="go">' + (r.off ? '' : r.go ? '›' : r.run ? '•••' : '') + '</span></button>';
   }).join('');
   U.val = id => { const e = document.getElementById(id); return e ? e.value : ''; };
 

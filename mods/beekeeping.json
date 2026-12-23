@@ -22,13 +22,18 @@
           "title": "Master Beekeeper",
           "pay": 52000
         }
-      ]
+      ],
+      "emblem": {
+        "glyph": "bee",
+        "color": "#c98a1a",
+        "shape": "hex"
+      }
     }
   },
   "activities": {
     "bees": {
       "name": "Bees",
-      "icon": "🐝",
+      "icon": "\ud83d\udc1d",
       "age": 10,
       "actions": [
         {
@@ -58,7 +63,7 @@
         90
       ],
       "title": "Swarm!",
-      "icon": "🐝",
+      "icon": "\ud83d\udc1d",
       "text": "A swarm of bees moved into the tree outside my window.",
       "choices": [
         {
@@ -76,7 +81,7 @@
     "bee_honey": {
       "chain": true,
       "if": "flag:has_bees",
-      "text": "Margaret’s hive made forty jars of honey this year. I sold them at the market.",
+      "text": "Margaret\u2019s hive made forty jars of honey this year. I sold them at the market.",
       "do": "money+400 happy+5"
     }
   }
