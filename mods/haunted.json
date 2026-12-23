@@ -1,0 +1,85 @@
+{
+  "id": "haunted",
+  "name": "Haunted houses",
+  "author": "Yearling",
+  "version": "1.0",
+  "description": "Ghost events for people who own a house, an activity for ghost tours, and an achievement.",
+  "events": {
+    "gh_knock": {
+      "age": [
+        18,
+        110
+      ],
+      "if": "houses>=1",
+      "title": "Something in the walls",
+      "icon": "👻",
+      "text": "Every night at 3:07 a.m. something knocks three times inside my bedroom wall.",
+      "choices": [
+        {
+          "t": "Knock back",
+          "odds": 0.5,
+          "win": {
+            "say": "It knocked back four times. We have a system now.",
+            "do": "happy+3 flag:ghost_friend later:3-8:gh_gift"
+          },
+          "lose": {
+            "say": "The knocking turned into scratching. I sleep in the car now.",
+            "do": "happy-10"
+          }
+        },
+        {
+          "t": "Hire a ghost hunter",
+          "say": "He found a raccoon and charged me for a spirit.",
+          "do": "money-800"
+        },
+        {
+          "t": "Sell the house",
+          "say": "I sold it to a young couple and said nothing. I am a monster.",
+          "do": "karma-8"
+        }
+      ]
+    },
+    "gh_gift": {
+      "chain": true,
+      "if": "flag:ghost_friend",
+      "text": "I woke up to find my lost wedding ring on my pillow. The wall knocked once, shyly.",
+      "do": "happy+8 ach:ghost_pal"
+    }
+  },
+  "activities": {
+    "ghost_tour": {
+      "name": "Ghost tours",
+      "icon": "🕯️",
+      "age": 12,
+      "actions": [
+        {
+          "t": "Take a ghost tour",
+          "cost": 40,
+          "say": "The guide pointed at a dark window and whispered. Nothing happened. It was great.",
+          "do": "happy+3"
+        },
+        {
+          "t": "Spend a night in a haunted inn",
+          "cost": 250,
+          "odds": 0.4,
+          "win": {
+            "say": "Something sat on the end of my bed. I have never felt so welcome.",
+            "do": "happy+6"
+          },
+          "lose": {
+            "say": "I screamed until dawn. The inn charged me for the noise.",
+            "do": "happy-6 health-2"
+          }
+        }
+      ]
+    }
+  },
+  "achievements": {
+    "ghost_pal": {
+      "name": "Spooky Roommate",
+      "text": "Get a gift from a ghost.",
+      "icon": "👻",
+      "group": "Mods"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "dad_jokes",
+  "name": "Dad jokes",
+  "author": "Yearling",
+  "version": "1.0",
+  "description": "Parents tell terrible jokes, and one of them comes back to haunt you.",
+  "events": {
+    "dj_pun": {
+      "age": [
+        4,
+        16
+      ],
+      "who": "father",
+      "title": "Dad joke",
+      "icon": "🥁",
+      "text": "{w} asked me if I wanted to hear a joke about construction. Then said he was still working on it.",
+      "choices": [
+        {
+          "t": "Groan loudly",
+          "say": "I groaned so hard the dog left the room.",
+          "do": "rel+3"
+        },
+        {
+          "t": "Laugh politely",
+          "say": "He was so pleased he told four more.",
+          "do": "rel+6 happy-2"
+        },
+        {
+          "t": "Tell a worse one back",
+          "odds": "smarts>40 | chance:50",
+          "win": {
+            "say": "He laughed until he wheezed. A torch has been passed.",
+            "do": "rel+10 flag:pun_heir later:20-35:dj_legacy"
+          },
+          "lose": {
+            "say": "My joke was so bad he looked disappointed in me.",
+            "do": "rel-2"
+          }
+        }
+      ]
+    },
+    "dj_legacy": {
+      "chain": true,
+      "dead": true,
+      "text": "I told my own kid the construction joke today. I heard my father laugh in my voice.",
+      "do": "happy+6"
+    },
+    "dj_mom": {
+      "age": [
+        6,
+        18
+      ],
+      "who": "mother",
+      "text": "{w} made a pun about cheese at dinner. Everyone pretended not to hear it. She has never been prouder.",
+      "do": "rel+2"
+    }
+  }
+}
