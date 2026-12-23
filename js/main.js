@@ -9,7 +9,7 @@
   const meta = Y.save.meta(); let G = null;
   try { G = Y.save.read(); } catch (e) { Y.mods.errors.push('Save could not load: ' + e.message); }
   if (G) { G.meta = meta; Y.G = G; Y.seed(G.rng || G.seed || 1); } else { Y.G = Y.newGame(meta, {}); }
-  document.body.classList.toggle('dark', !!Y.G.settings.dark);
+  Y.ui.applyLook();
   Y.ui.bind(); Y.ui.save(); Y.ui.refresh();
   if (!Y.G.meta.ok18) Y.ui.notice18(); else if (Y.G.queue && Y.G.queue.length) Y.ui.nextPopup();
   // keep the random number state in the save

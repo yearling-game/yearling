@@ -9,6 +9,7 @@ A free, open-source life simulator that runs in a browser and plays best on a ph
 - Health, doctors, addiction and rehab; royalty; fame and social media
 - Ribbons, achievements, challenges, a graveyard of past lives, three save slots, a time machine and god mode, all free
 - Almost 700 events, written from scratch, and every one is a data file you can change
+- Three looks to switch between in settings: Original, Journal (your life written up like a book) and Dark
 
 Nothing is behind a paywall: god mode, the time machine, every special career, investing and all challenges are free. Not everything is built yet. [CHECKLIST.md](CHECKLIST.md) lists what is done, partly done and missing.
 

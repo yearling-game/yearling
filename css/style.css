@@ -115,3 +115,49 @@ body.dark .grave { background: linear-gradient(#3a344a, #2a2436); color: #eee; }
 
 .face svg { display: block; }
 .face.big { width: 96px; height: 96px; }
+
+/* Journal look: the same screens, written up as a book about your life */
+.log h3 .jy { display: none; }
+body.journal { --ink: #3a2e22; --ink2: #6e5a43; --ink3: #9c8669; --bg: #efe3c8; --card: #f8f0de; --line: #e0d0ae; --plum: #e6d6b4; --plum2: #6b4a2f; --gold: #8e2a2a;
+  --coral: #8e2a2a; --coral2: #b4483a; --teal: #4f7a4a; --amber: #b07f2c; --red: #a8382f; --link: #7a2e22; --good: #3f6e3a; --bad: #9b2f2f; font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "DejaVu Serif", serif; }
+body.journal, body.journal html { background: #6b4a2f; }
+body.journal #app { background: var(--bg); box-shadow: inset 10px 0 18px -12px rgba(60,35,15,.45); }
+body.journal .top { background: var(--plum); color: var(--ink); border-bottom: 3px double #b39a72; }
+body.journal .top .logo { font-style: italic; font-weight: 700; letter-spacing: 1px; color: var(--ink); }
+body.journal .top .logo span { color: #8e2a2a; }
+body.journal .round { background: transparent; border: 1.5px solid #8a6f4d; color: var(--ink); }
+body.journal .round.gold { background: #8e2a2a; color: #f8f0de; border-color: #8e2a2a; }
+body.journal .hdr { background: var(--card); }
+body.journal .hdr .nm { font-weight: 700; } body.journal .hdr .role { font-style: italic; }
+body.journal .face { background: #e8dcc2; border: 2px solid #b39a72; }
+body.journal .chip { font-style: italic; background: var(--card); }
+body.journal .log { background-color: var(--card); background-image: repeating-linear-gradient(transparent 0 25px, rgba(120,90,50,.14) 25px 26px); border-left: 2px solid rgba(160,50,40,.35); margin-left: 14px; padding-left: 16px; }
+body.journal .log h3 { text-align: center; margin: 20px 0 8px; color: var(--ink); font-weight: 400; }
+body.journal .log h3 .jy { display: block; font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #6b4a2f; }
+body.journal .log h3 .ag { display: block; font-style: italic; font-size: 13.5px; color: var(--ink3); }
+body.journal .log h3 .ag:before, body.journal .log h3 .ag:after { content: " ~ "; color: #b39a72; }
+body.journal .log h3 small { display: none; }
+body.journal .log p { font-size: 15.5px; line-height: 26px; margin: 0; }
+body.journal .log p.good { color: #3f6e3a; } body.journal .log p.bad { color: #9b2f2f; } body.journal .log p.gold { color: #8a5a00; }
+body.journal .tabs { background: var(--plum); color: var(--ink); border-top: 3px double #b39a72; }
+body.journal .tab { font-style: italic; }
+body.journal .age { background: radial-gradient(circle at 35% 30%, #b4483a, #7a2020); border: 3px solid #e6d6b4; box-shadow: 0 0 0 2px #8e2a2a, 0 6px 14px rgba(80,20,10,.4); color: #f8f0de; }
+body.journal .age span { font-style: italic; letter-spacing: 1px; }
+body.journal .stats { background: var(--plum); }
+body.journal .stat { color: var(--ink); font-style: italic; }
+body.journal .bar { background: rgba(110,80,40,.16); height: 12px; margin: 2px 0; }
+body.journal .bar em { color: var(--ink); text-shadow: none; font-style: normal; line-height: 12px; font-size: 10.5px; }
+body.journal .ptitle { background: var(--plum2); color: #f8f0de; border-bottom: 3px double #b39a72; }
+body.journal .ptitle h2 { font-style: italic; text-transform: none; letter-spacing: .5px; font-weight: 700; }
+body.journal .sec { background: var(--line); font-style: italic; text-transform: none; letter-spacing: .3px; font-size: 13px; }
+body.journal .row .tx b { color: var(--link); }
+body.journal .card { background: var(--card); border: 2px solid #8a6f4d; border-radius: 6px; box-shadow: 0 16px 40px rgba(40,20,5,.45); }
+body.journal .card .tag { background: #8e2a2a; }
+body.journal .choice { background: #6b4a2f; border-radius: 6px; font-style: italic; }
+body.journal .btn { background: #8e2a2a; border-radius: 6px; } body.journal .btn.alt { background: #6b4a2f; }
+body.journal .toast { background: #6b4a2f; color: #f8f0de; }
+body.journal .ribbon { background: #8e2a2a; color: #f8f0de; }
+/* Dark look: deeper bars too */
+body.dark { --plum: #120e1a; --plum2: #1f1830; }
+body.dark .age { border-color: #2b2240; }
+body.dark .choice { background: #3c2a62; } body.dark .btn.alt { background: #3c2a62; }

@@ -54,7 +54,7 @@
   U.journal = G => {
     const blocks = G.log; const start = Math.max(0, blocks.length - 40 - U.journalFrom);
     let h = start > 0 ? '<button class="more" data-a="' + U.act(() => { U.journalFrom += 40; U.home(); $('#log').scrollTop = 0; }) + '">Show earlier years</button>' : '';
-    for (let i = start; i < blocks.length; i++) { const b = blocks[i]; h += '<h3>Age ' + b.age + ' <small>' + b.year + '</small></h3>'; for (const x of b.lines) { const t = typeof x === 'string' ? x : x.t, c = typeof x === 'string' ? '' : x.c; h += '<p' + (c ? ' class="' + c + '"' : '') + '>' + U.line(G, t) + '</p>'; } }
+    for (let i = start; i < blocks.length; i++) { const b = blocks[i]; h += '<h3><em class="jy">' + b.year + '</em><span class="ag">Age ' + b.age + '</span> <small>' + b.year + '</small></h3>'; for (const x of b.lines) { const t = typeof x === 'string' ? x : x.t, c = typeof x === 'string' ? '' : x.c; h += '<p' + (c ? ' class="' + c + '"' : '') + '>' + U.line(G, t) + '</p>'; } }
     return h;
   };
 
@@ -76,6 +76,8 @@
     const h = '<div class="card"><div style="font-size:40px;text-align:center">🌱</div><h2 style="text-align:center">Welcome to Yearling</h2><p>Yearling is for players 18 and over. Lives can include crime, violence, drugs and alcohol, death and adult relationships. Nothing is explicit.</p><p style="color:var(--ink2);font-size:13px">A free, independent game. Not affiliated with BitLife or Candywriter.</p><button class="choice" data-a="' + U.act(() => { Y.G.meta.ok18 = true; U.closePopups(); U.save(); if (Y.G.queue && Y.G.queue.length) U.nextPopup(); }) + '">I am 18 or over</button></div>';
     U.popup(h);
   };
+  U.look = G => (G && G.settings && G.settings.look) || (G && G.settings && G.settings.dark ? 'dark' : 'original');
+  U.applyLook = () => { const l = U.look(Y.G); document.body.classList.toggle('dark', l === 'dark'); document.body.classList.toggle('journal', l === 'journal'); };
   U.closePopups = () => document.querySelectorAll('.dim').forEach(d => d.remove());
   U.nextPopup = () => {
     const G = Y.G; U.closePopups();
