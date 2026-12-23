@@ -130,7 +130,7 @@
     if (!fresh) el.querySelector('.pbody').scrollTop = keepScroll;
   };
   /* Row kinds: {sec}, {note}, {html}, {info: [[k, v]]}, {btn, go}, {field...}, or a row {t, sub, icon, go, run, meter, off, danger}. */
-  U.rows = rows => rows.filter(Boolean).map(r => {
+  U.rows = rows => { const page = { used: new Map() }; return rows.filter(Boolean).map(r => {
     if (r.sec) return '<div class="sec">' + esc(r.sec) + '</div>';
     if (r.note) return '<div class="note">' + esc(r.note) + '</div>';
     if (r.html) return r.html;
@@ -138,8 +138,8 @@
     if (r.btn) return '<button class="btn' + (r.alt ? ' alt' : '') + (r.ghost ? ' ghost' : '') + '" data-a="' + U.act(r.go) + '">' + esc(r.btn) + '</button>';
     if (r.field) return '<div class="field"><label for="' + r.field + '">' + esc(r.label) + (r.show ? ' <b id="' + r.field + '-v">' + esc(r.value) + '</b>' : '') + '</label>' + (r.options ? '<select id="' + r.field + '">' + r.options.map(([v, t]) => '<option value="' + esc(v) + '"' + (String(v) === String(r.value) ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select>' : r.area ? '<textarea id="' + r.field + '" rows="6">' + esc(r.value || '') + '</textarea>' : '<input id="' + r.field + '" type="' + (r.type || 'text') + '"' + (r.min !== undefined ? ' min="' + r.min + '" max="' + r.max + '"' : '') + ' value="' + esc(r.value == null ? '' : r.value) + '"' + (r.show ? ' data-show="' + r.field + '-v"' : '') + '>') + '</div>';
     const go = r.off ? '' : r.go ? U.act(r.go) : r.run ? U.act(() => U.run(r.t, r.run, r.icon)) : '';
-    return '<button class="row' + (r.off ? ' off' : '') + (r.danger ? ' danger' : '') + '"' + (go ? ' data-a="' + go + '"' : '') + '>' + (r.face ? r.face : '<span class="ic">' + Y.emblems.svg(r.t, r.icon, r.em) + '</span>') + '<span class="tx"><b>' + esc(r.t) + '</b>' + (r.sub ? '<small>' + esc(r.sub) + '</small>' : '') + (r.meter !== undefined ? U.mini(r.meter) : '') + '</span><span class="go">' + (r.off ? '' : r.go ? '›' : r.run ? '•••' : '') + '</span></button>';
-  }).join('');
+    return '<button class="row' + (r.off ? ' off' : '') + (r.danger ? ' danger' : '') + '"' + (go ? ' data-a="' + go + '"' : '') + '>' + (r.face ? r.face : '<span class="ic">' + Y.emblems.svg(r.t, r.icon, r.em, 36, page) + '</span>') + '<span class="tx"><b>' + esc(r.t) + '</b>' + (r.sub ? '<small>' + esc(r.sub) + '</small>' : '') + (r.meter !== undefined ? U.mini(r.meter) : '') + '</span><span class="go">' + (r.off ? '' : r.go ? '›' : r.run ? '•••' : '') + '</span></button>';
+  }).join(''); };
   U.val = id => { const e = document.getElementById(id); return e ? e.value : ''; };
 
   /* One click handler for the whole app. */

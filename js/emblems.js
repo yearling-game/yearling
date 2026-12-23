@@ -215,6 +215,8 @@
     [/vampire|blood|bite|coven|council/, 'bat'], [/magic|witch|wizard|spell/, 'wand'], [/ghost|haunt/, 'ghost'], [/clown|circus|comed|joke|prank/, 'clown'], [/island/, 'island'], [/castle|palace/, 'castle'], [/time|year|age/, 'hourglass'], [/settings|setting|option/, 'gear'], [/delete|give up|remove|trash/, 'trash'],
     [/mood|happy|happiness/, 'smile'], [/smart|mind|brain|memory/, 'brain'], [/look|charm|beauty|surgery|mirror/, 'mirror'], [/karma|saint|good deed|charity|donat|volunteer/, 'halo'], [/evil|villain|crazy/, 'devil']
   ];
+  for (let i = 0; i < WORDS.length; i++) WORDS[i][0] = new RegExp('\\b(?:' + WORDS[i][0].source + ')');
+  E.words = WORDS;
   const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
   const HUES = [8, 22, 38, 152, 172, 192, 208, 226, 248, 268, 288, 318, 340];
   const SHAPES = {
@@ -234,26 +236,39 @@
     do { res = E.pick1(label, hint, spec, salt++); } while (used.has(res.sig) && used.get(res.sig) !== String(label) && salt < 40);
     used.set(res.sig, String(label)); memo.set(mk, res); return res;
   };
+  // Every symbol that fits a name, best first.
+  E.cands = (key, hint, spec) => { const out = []; const add = g => { if (g && E.G[g] && !out.includes(g)) out.push(g); };
+    if (spec) add(spec.glyph); add((E.names || {})[key]); add((E.names || {})[key.replace(/\s*\(.*\)\s*$/, '')]); for (const [re, g] of (E.strong || [])) if (re.test(key)) add(g); if (hint) add(E.hint[String(hint).replace(/\uFE0F/g, '')]); for (const [re, g] of WORDS) if (re.test(key)) add(g); return out; };
   E.pick1 = (label, hint, spec, salt) => {
     const key = String(label || '').toLowerCase(); spec = spec || E.byName[key] || null;
-    let glyph = spec && E.G[spec.glyph] ? spec.glyph : null;
-    if (!glyph && hint) glyph = E.hint[String(hint).replace(/\uFE0F/g, '')] || null;
-    if (!glyph) for (const [re, g] of WORDS) if (re.test(key)) { glyph = g; break; }
+    const cands = E.cands(key, hint, spec);
+    let glyph = cands[0] || null;
     const h = hash((String(label || '') || String(hint || '')) + (salt ? '#' + salt : ''));
     const color = spec && /^#[0-9a-f]{3,6}$/i.test(spec.color || '') ? spec.color : 'hsl(' + HUES[h % HUES.length] + ',' + (52 + (h >>> 4) % 18) + '%,' + (40 + (h >>> 9) % 10) + '%)';
     const shape = spec && SHAPES[spec.shape] ? spec.shape : SHAPE_NAMES[(h >>> 13) % SHAPE_NAMES.length];
     const ring = (h >>> 17) % 3;
     const letter = glyph ? '' : (String(label || '?').replace(/[^A-Za-z0-9]/g, '')[0] || '?').toUpperCase();
-    return { glyph, color, shape, ring, letter, sig: [glyph || letter, color, shape, ring].join('|') };
+    return { glyph, cands, color, shape, ring, letter, sig: [glyph || letter, color, shape, ring].join('|') };
   };
-  E.svg = (label, hint, spec, size = 36) => {
-    const e = E.pick(label, hint, spec);
-    const inner = e.glyph ? '<g transform="translate(7 7) scale(.917)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + E.G[e.glyph] + '</g>'
+  // A page passes { used: Map } so that two rows side by side never show the same symbol.
+  E.svg = (label, hint, spec, size = 36, page) => {
+    const e0 = E.pick(label, hint, spec); let glyph = e0.glyph, n = 0; const L = String(label);
+    if (spec && spec.pips) { n = spec.pips; if (page) page.used.set(glyph + '#' + n, L); }
+    let m = 0;
+    if (!(spec && spec.pips) && page && glyph) { const used = page.used; const alt = e0.cands.find(g => !used.has(g) || used.get(g) === L);
+      if (alt) { glyph = alt; used.set(glyph, L); }
+      else { m = 2; while (used.has(glyph + '#m' + m) && used.get(glyph + '#m' + m) !== L) m++; used.set(glyph + '#m' + m, L); } }
+    const e = Object.assign({}, e0, { glyph });
+    const inner = e.glyph ? '<g transform="translate(7 ' + (n ? 5.5 : 7) + ') scale(.917)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + E.G[e.glyph] + '</g>'
       : '<text x="18" y="23.5" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Georgia,serif">' + e.letter + '</text>';
+    let dots = m ? '<circle cx="29" cy="7" r="5.5" fill="#fff"/><text x="29" y="9.6" text-anchor="middle" font-size="7.5" font-weight="800" fill="' + e0.color + '" font-family="Inter,Arial,sans-serif">' + m + '</text>' : '';
+    if (n > 5) dots += '<text x="18" y="33" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff" font-family="Inter,Arial,sans-serif">' + n + '</text>';
+    else for (let k = 0; k < n; k++) dots += '<circle cx="' + (18 + (k - (n - 1) / 2) * 3.6) + '" cy="28.5" r="1.5" fill="#fff"/>';
     const id = 'e' + hash(String(label) + '|' + hint + '|' + e.shape);
     const deco = e.ring === 1 ? '<g transform="translate(18 18) scale(.82) translate(-18 -18)" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.4">' + SHAPES[e.shape] + '</g>' : e.ring === 2 ? '<defs><clipPath id="' + id + '">' + SHAPES[e.shape] + '</clipPath></defs><g clip-path="url(#' + id + ')" fill="rgba(0,0,0,.18)"><path d="M0 22h36v14H0z"/></g>' : '';
-    return '<svg class="emb" viewBox="0 0 36 36" width="' + size + '" height="' + size + '" aria-hidden="true"><g fill="' + e.color + '">' + SHAPES[e.shape] + '</g>' + deco + inner + '</svg>';
+    return '<svg class="emb" viewBox="0 0 36 36" width="' + size + '" height="' + size + '" aria-hidden="true"><g fill="' + e.color + '">' + SHAPES[e.shape] + '</g>' + deco + inner + dots + '</svg>';
   };
+;
   // Hook data definitions so that any item with an emblem field is found by its name.
   const def = Y.def; if (def && !def.emblems) { Y.def = function (kind, items) { const r = def.apply(this, arguments); try { for (const k in items) { const it = items[k]; if (it && it.emblem) E.register(it.name || k, it.emblem); } } catch (e) { } return r; }; Y.def.emblems = true; }
 })(Y);
